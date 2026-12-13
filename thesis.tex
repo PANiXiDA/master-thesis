@@ -19,8 +19,8 @@
 % параметр - включение шрифта
 %    times    - включение шрифта Times New Roman (если установлен)
 %               по умолчанию выключен
-\usepackage[T2A]{fontenc}
 \usepackage{cmap}
+\usepackage[T2A]{fontenc}
 \usepackage{tempora}
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
@@ -39,11 +39,11 @@
 \usepackage{caption}
 \usepackage{pdfpages}
 \usepackage{verbatim}
-\usepackage{graphicx}
 \usepackage{spverbatim}
-\usepackage{url}
-\captionsetup[figure]{font= normalsize, labelfont=normalsize}
-\captionsetup[table]{font= normalsize, labelfont=normalsize}
+\usepackage{xurl}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+\captionsetup{font=normalsize,labelfont=normalsize}
 
 \lstset{
 	basicstyle=\footnotesize\ttfamily, % Шрифт для кода
@@ -89,7 +89,7 @@
 	% Специальность/направление код - наименование
 	%\napravlenie{02.03.02 "--- Фундаментальная информатика и информационные технологии}
 	%\napravlenie{02.03.01 "--- Математическое обеспечение и администрирование информационных систем}
-	\napravlenie{09.03.01 "--- Информатика и вычислительная техника}
+	\napravlenie{09.03.01~--- Информатика и вычислительная техника}
 	%\napravlenie{09.03.04 "--- Программная инженерия}
 	%\napravlenie{10.05.01 "--- Компьютерная безопасность}
 

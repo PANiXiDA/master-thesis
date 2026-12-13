@@ -21,7 +21,7 @@ def receive(server):
             length = int(line.split(b":")[1])
         if not line.strip() and length:
             return json.loads(server.stdout.read(length))
-    raise RuntimeError("Сервер LTeX+ завершился без ответа. См. build/ltex.log.")
+    raise RuntimeError("Сервер LTeX+ завершился без ответа.")
 
 
 def wait_for(server, config, *, response=None, document=None):
@@ -80,12 +80,16 @@ def main():
     if not executable:
         sys.exit("Не найден ltex-ls-plus в PATH.")
     config = json.loads(Path("ltex.json").read_text(encoding="utf-8"))
-    with Path("build/ltex.log").open("wb") as log, subprocess.Popen(
+    log_path = Path("build/ltex.log")
+    with log_path.open("wb") as log, subprocess.Popen(
         [executable], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log
     ) as server:
         try:
             problems = check(server, config)
             return server.wait(timeout=15) or int(bool(problems))
+        except (RuntimeError, BrokenPipeError) as exc:
+            lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            sys.exit(f"{exc}\n" + "\n".join(line[:300] for line in lines[-8:]))
         finally:
             if server.poll() is None:
                 server.kill()

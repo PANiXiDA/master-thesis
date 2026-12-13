@@ -49,6 +49,8 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
         env:
           BUILD_RESULT: ${{ steps.build.outcome }}
+          # Использовать Java 21 из проверенного архива LTeX+.
+          JAVA_HOME: ''
         run: '"$RUNNER_TEMP/checks/bin/python" scripts/check.py'
 
       - name: Сохранить работу
