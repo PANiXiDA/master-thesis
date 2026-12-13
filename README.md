@@ -4,7 +4,11 @@
 
 ## Сборка
 
-Нужны Git, Bash и TeX Live с поддержкой русского языка, pdfLaTeX, BibTeX, latexpand и latexdiff. В Windows команды можно выполнять в Git Bash. Список пакетов для Ubuntu приведён в [сценарии сборки](.github/workflows/build.yml).
+В редакторе откройте [thesis.tex](thesis.tex) и выполните по порядку pdfLaTeX → BibTeX → pdfLaTeX → pdfLaTeX. Готовый `thesis.pdf` появится рядом с исходником. При первом запуске после смены стиля начните с pdfLaTeX, чтобы обновить `thesis.aux`.
+
+Редактор и CI используют [thesis-gost.bst](thesis-gost.bst) из корня проекта. Это локальная версия `ugost2003.bst` из [GOST 1.2l](https://ctan.org/pkg/gost) без завершающей команды TeX `\endinput`, которую BibTeX не распознаёт.
+
+Для автоматической сборки нужны Bash и TeX Live с поддержкой русского языка, pdfLaTeX и BibTeX. Для сравнения версий дополнительно нужны Git, latexpand и latexdiff. В Windows команды можно выполнять в Git Bash. Список пакетов для Ubuntu приведён в [сценарии сборки](.github/workflows/build.yml).
 
 ```bash
 bash build.sh       # Собрать build/thesis.pdf

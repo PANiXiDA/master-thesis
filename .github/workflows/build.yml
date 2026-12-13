@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            texlive-latex-extra texlive-lang-cyrillic texlive-lang-greek texlive-bibtex-extra \
+            texlive-latex-extra texlive-lang-cyrillic texlive-lang-greek \
             texlive-fonts-recommended texlive-fonts-extra cm-super latexdiff texlive-extra-utils
 
       - name: Собрать PDF и сравнить с основной веткой

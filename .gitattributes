@@ -3,3 +3,4 @@
 *.tex text eol=lf
 *.cls text eol=lf
 *.bib text eol=lf
+*.bst text eol=lf

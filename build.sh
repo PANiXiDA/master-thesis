@@ -3,16 +3,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
 
-# Некоторые версии ugost2003 заканчиваются командой TeX, которую BibTeX не понимает.
-style=$(kpsewhich ugost2003.bst)
-sed '/^\\endinput/d' "$style" > build/thesis-gost.bst
-
 compile() {
     local name=$1 source=$2
     local latex=(pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode
         -file-line-error -output-directory=build -jobname="$name" "$source")
     "${latex[@]}"
-    sed -i 's|\\bibstyle{ugost2003}|\\bibstyle{build/thesis-gost}|' "build/$name.aux"
     bibtex "build/$name"
     "${latex[@]}"
     "${latex[@]}"
