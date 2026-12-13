@@ -1,0 +1,141 @@
+\documentclass[master, och, coursework ]{SCWorks}
+% параметр - тип обучения - одно из значений:
+%    spec     - специальность
+%    bachelor - бакалавриат (по умолчанию)
+%    master   - магистратура
+% параметр - форма обучения - одно из значений:
+%    och   - очное (по умолчанию)
+%    zaoch - заочное
+% параметр - тип работы - одно из значений:
+%    referat    - реферат
+%    coursework - курсовая работа (по умолчанию)
+%    diploma    - дипломная работа
+%    pract      - отчет по практике
+%    pract      - отчет о научно-исследовательской работе
+%    autoref    - автореферат выпускной работы
+%    assignment - задание на выпускную квалификационную работу
+%    review     - отзыв руководителя
+%    critique   - рецензия на выпускную работу
+% параметр - включение шрифта
+%    times    - включение шрифта Times New Roman (если установлен)
+%               по умолчанию выключен
+\usepackage[T2A]{fontenc}
+\usepackage{cmap}
+\usepackage{tempora}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage[sort,compress]{cite}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{fancyvrb}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[english,russian]{babel}
+\usepackage{caption}
+\usepackage{pdfpages}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{spverbatim}
+\usepackage{url}
+\captionsetup[figure]{font= normalsize, labelfont=normalsize}
+\captionsetup[table]{font= normalsize, labelfont=normalsize}
+
+\lstset{
+	basicstyle=\footnotesize\ttfamily, % Шрифт для кода
+	numbers=left,         % Номера строк слева
+	numberstyle=\tiny,    % Размер номеров строк
+	stepnumber=1,         % Номера строк через одну
+	numbersep=5pt,        % Расстояние между кодом и номерами строк
+	backgroundcolor=\color{white}, % Цвет фона
+	breaklines=true,      % Перенос строк, если они не помещаются
+	breakatwhitespace=true, % Переносить только на пробелах
+	showspaces=false,     % Не показывать пробелы
+	showstringspaces=false, % Не показывать пробелы в строках
+	keywordstyle=\color{blue}, % Стиль для ключевых слов
+	commentstyle=\color{green}, % Стиль для комментариев
+	stringstyle=\color{red} % Стиль для строк
+	lineskip=0pt,         % Уменьшаем расстояние между строками
+	aboveskip=5pt,        % Уменьшаем расстояние сверху
+	belowskip=5pt
+}
+
+
+\begin{document}
+
+	% Кафедра (в родительном падеже)
+	\chair{дискретной математики и информационных технологий}
+
+	% Тема работы
+	\title{Шаблонно-генеративный подход к разработке масштабируемых распределенных систем}
+
+	% Курс
+	\course{1}
+	%\pacourse{4}
+
+	% Семестр
+	\term{2}
+
+	% Группа
+	\group{171}
+
+	% Факультет (в родительном падеже) (по умолчанию "факультета КНиИТ")
+	%\department{факультета КНиИТ}
+
+	% Специальность/направление код - наименование
+	%\napravlenie{02.03.02 "--- Фундаментальная информатика и информационные технологии}
+	%\napravlenie{02.03.01 "--- Математическое обеспечение и администрирование информационных систем}
+	\napravlenie{09.03.01 "--- Информатика и вычислительная техника}
+	%\napravlenie{09.03.04 "--- Программная инженерия}
+	%\napravlenie{10.05.01 "--- Компьютерная безопасность}
+
+	% Для студентки. Для работы студента следующая команда не нужна.
+	%\studenttitle{Студентки}
+
+	% Фамилия, имя, отчество в родительном падеже
+	\author{Новоярчикова Михаила Андреевича}
+
+	% Заведующий кафедрой
+	\chtitle{доцент, к.\,ф.-м.\,н.} % степень, звание
+	\chname{Л.\,Б.\,Тяпаев}
+
+	%Научный руководитель (для реферата преподаватель проверяющий работу)
+	\satitle{ доцент, к.\,ф.-м.\,н.} %должность, степень, звание
+	\saname{А.\,Д.\,Панферов}
+
+	% Год выполнения отчета
+	\date{2026}
+
+	\maketitle
+
+	% Включение нумерации рисунков, формул и таблиц по разделам
+	% (по умолчанию - нумерация сквозная)
+	% (допускается оба вида нумерации)
+	%\secNumbering
+
+
+	\tableofcontents
+
+\input{chapters/introduction.tex}
+\input{chapters/01-terminology.tex}
+\input{chapters/02-architectures.tex}
+\input{chapters/03-microservices.tex}
+\input{chapters/04-scalability-and-resilience.tex}
+\input{chapters/05-design-principles.tex}
+\input{chapters/06-requirements.tex}
+\input{chapters/07-template.tex}
+\input{chapters/08-automation.tex}
+\input{chapters/conclusion.tex}
+
+\newpage
+
+\bibliographystyle{ugost2003}
+\bibliography{literature}
+
+\input{chapters/appendix.tex}
+
+\end{document}
