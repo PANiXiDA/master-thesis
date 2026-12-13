@@ -37,6 +37,9 @@ if [[ -n ${1:-} ]]; then
         sed -e 's/\\begin{tabularx}/\\begin{DIFnomarkup}\\color{added}&/' \
             -e 's/\\end{tabularx}/&\\end{DIFnomarkup}/' build/new.tex > "$review"
     fi
-    latexdiff --encoding=utf8 --type=diff-style.tex build/old.tex "$review" > build/diff.tex
+    # Зачёркиваем удалённые заголовки без сброса нумерации вложенных пунктов.
+    latexdiff --encoding=utf8 --type=diff-style.tex \
+        --append-context1cmd=section,subsection,subsubsection \
+        build/old.tex "$review" > build/diff.tex
     compile diff build/diff.tex
 fi
