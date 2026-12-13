@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   pdf:
+    name: thesis-quality
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -20,19 +21,38 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Установить TeX Live и latexdiff
+      - name: Установить TeX Live, latexdiff и ChkTeX
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             texlive-latex-extra texlive-lang-cyrillic texlive-lang-greek \
-            texlive-fonts-recommended texlive-fonts-extra cm-super latexdiff texlive-extra-utils
+            texlive-fonts-recommended texlive-fonts-extra cm-super latexdiff texlive-extra-utils chktex
+
+      - name: Установить LTeX+ и анализатор BibTeX
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/ltex-plus/ltex-ls-plus/releases/download/19.0.0/ltex-ls-plus-19.0.0-linux-x64.tar.gz -o ltex.tar.gz
+          echo '17a8e662883c9e55bae1549c491cd09b8dafbabe7d2778f4461470f577a0d80b  ltex.tar.gz' | sha256sum --check
+          tar -xzf ltex.tar.gz
+          echo "$RUNNER_TEMP/ltex-ls-plus-19.0.0/bin" >> "$GITHUB_PATH"
+          python3 -m venv checks
+          checks/bin/python -m pip install bibtexparser==1.4.3 pyparsing==3.2.3
 
       - name: Собрать PDF и сравнить с основной веткой
+        id: build
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: bash build.sh "$BASE_SHA"
 
+      - name: Проверить вёрстку, библиографию и текст
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' }}
+        env:
+          BUILD_RESULT: ${{ steps.build.outcome }}
+        run: '"$RUNNER_TEMP/checks/bin/python" scripts/check.py'
+
       - name: Сохранить работу
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           path: build/thesis.pdf
@@ -40,7 +60,7 @@ jobs:
           if-no-files-found: error
 
       - name: Сохранить PDF с правками
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.event_name == 'pull_request' }}
         uses: actions/upload-artifact@v7
         with:
           path: build/diff.pdf
