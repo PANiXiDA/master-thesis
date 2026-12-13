@@ -29,6 +29,14 @@ if [[ -n ${1:-} ]]; then
     # Разворачиваем главы отдельно, чтобы latexdiff работал и в пути с кириллицей.
     (cd build/base && latexpand --fatal thesis.tex) > build/old.tex
     latexpand --fatal thesis.tex > build/new.tex
-    latexdiff --encoding=utf8 --type=diff-style.tex build/old.tex build/new.tex > build/diff.tex
+    # Без таблиц в базовой версии latexdiff может вставить удалённые абзацы в ячейки.
+    # Для уже существующих таблиц сохраняем обычное сравнение текста.
+    review=build/new.tex
+    if ! grep -Fq '\begin{tabularx}' build/old.tex && grep -Fq '\begin{tabularx}' build/new.tex; then
+        review=build/review.tex
+        sed -e 's/\\begin{tabularx}/\\begin{DIFnomarkup}\\color{added}&/' \
+            -e 's/\\end{tabularx}/&\\end{DIFnomarkup}/' build/new.tex > "$review"
+    fi
+    latexdiff --encoding=utf8 --type=diff-style.tex build/old.tex "$review" > build/diff.tex
     compile diff build/diff.tex
 fi
