@@ -1,5 +1,13 @@
 \RequirePackage{xcolor}
 \RequirePackage[normalem]{ulem}
+% В сравнении зачёркнутые слова не переносятся. Даём строкам в тексте
+% и списках место справа для переноса целого слова на следующую строку.
+\makeatletter
+\AtBeginDocument{%
+  \setlength{\rightskip}{0pt plus 6em}%
+  \setlength{\@rightskip}{\rightskip}%
+}
+\makeatother
 \definecolor{added}{HTML}{006B57}
 \definecolor{removed}{HTML}{B42332}
 \providecommand{\DIFadd}[1]{{\protect\color{added}#1}}
