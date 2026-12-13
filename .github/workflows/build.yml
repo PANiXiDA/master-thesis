@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -45,3 +46,18 @@ jobs:
           path: build/diff.pdf
           archive: false
           if-no-files-found: error
+
+  notify:
+    needs: pdf
+    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: PANiXiDA-Infrastructure/ci-cd/.github/workflows/notify-telegram.yml@main
+    with:
+      event-name: ${{ github.event_name }}
+    secrets:
+      telegram-bot-token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      telegram-chat-id: ${{ vars.TELEGRAM_CHAT_ID }}
+      github-token: ${{ secrets.GITHUB_TOKEN }}
