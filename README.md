@@ -4,7 +4,9 @@
 
 ## Сборка
 
-Нужны Git, Bash и TeX Live с поддержкой русского языка, pdfLaTeX, BibTeX, latexpand и latexdiff. В Windows команды можно выполнять в Git Bash. Список пакетов для Ubuntu приведён в [сценарии сборки](.github/workflows/build.yml).
+В редакторе откройте [thesis.tex](thesis.tex) и выполните по порядку pdfLaTeX → BibTeX → pdfLaTeX → pdfLaTeX. Готовый `thesis.pdf` появится рядом с исходником. При первом запуске после смены стиля начните с pdfLaTeX, чтобы обновить `thesis.aux`.
+
+Для автоматической сборки нужны Bash и TeX Live с поддержкой русского языка, pdfLaTeX и BibTeX. Для сравнения версий дополнительно нужны Git, latexpand и latexdiff. В Windows команды можно выполнять в Git Bash. Список пакетов для Ubuntu приведён в [сценарии сборки](.github/workflows/build.yml).
 
 ```bash
 bash build.sh       # Собрать build/thesis.pdf
@@ -12,6 +14,12 @@ bash build.sh main  # Дополнительно сравнить рабочие
 ```
 
 Второй вариант создаёт также `build/diff.pdf`. Зелёным показаны вставки, красным зачёркнуты удаления. Если в базовой версии ещё нет работы, весь текст разделов считается добавленным. Изменения записей библиографии и настроек оформления проверяйте в исходниках.
+
+## Стиль библиографии
+
+Редактор и CI используют [ugost2003.bst](vendor/gost/ugost2003.bst) из [GOST 1.2l](https://ctan.org/pkg/gost) под лицензией [LPPL 1.3c или более поздней версии](https://www.latex-project.org/lppl/lppl-1-3c/). Из полного [архива CTAN](https://mirrors.ctan.org/install/biblio/bibtex/contrib/gost.tds.zip) в проект включён только файл `bibtex/bst/gost/ugost2003.bst` без изменений. Явный путь в `thesis.tex` исключает выбор системной копии с ошибочной командой `\endinput`.
+
+SHA-256 файла `ugost2003.bst` — `06545305065eaa1982860b23d57f0473f2d3a4193b2030a7001b4d70224f88ee`.
 
 ## Проверка изменений
 
