@@ -3,4 +3,5 @@
 *.tex text eol=lf
 *.cls text eol=lf
 *.bib text eol=lf
-*.bst text eol=lf
+# Сохраняем оригинал из CTAN, включая пробелы в комментариях.
+/vendor/gost/ugost2003.bst -text whitespace=-blank-at-eol linguist-vendored

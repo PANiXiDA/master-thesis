@@ -1,38 +1,24 @@
-%% thesis-gost.bst — modified version of ugost2003.bst from GOST 1.2l (2021-02-05).
-%% Copyright 2012-2021 Igor A. Kotelnikov
-%% Copyright 2017 Leonid Sinev
-%% Copyright 1996-2005 Maksym Polyakov
-%% Distributed under the LaTeX Project Public License 1.3c or later.
-%% https://www.latex-project.org/lppl/lppl-1-3c/
-%% Original sources (gost.dtx and gost.ins) and documentation:
-%% https://ctan.org/pkg/gost
-%% https://mirrors.ctan.org/biblio/bibtex/contrib/gost.zip
 %%
-%% Local changes: renamed the style, updated file comments and removed the
-%% trailing TeX directive after EXECUTE {end.bib}. Formatting is unchanged.
-%% Original DocStrip notice follows.
-%%
-%% The original file `ugost2003.bst' was
+%% This is file `ugost2003.bst',
 %% generated with the docstrip utility.
 %%
 %% The original source files were:
 %%
 %% gost.dtx  (with options: `bst,utf8,strict,eprint')
-%%
-%% IMPORTANT NOTICE:
-%%
-%% For the copyright see the source file.
-%%
-%% Any modified versions of this file must be renamed
-%% with new filenames distinct from ugost2003.bst.
-%%
-%% For distribution of the original source see the terms
-%% for copying and modification in the file gost.dtx.
-%%
-%% This generated file may be distributed as long as the
-%% original source files, as listed above, are part of the
-%% same distribution. (The sources need not necessarily be
-%% in the same archive or directory.)
+%% -------------------------------------------------------------------
+%% This file is a part of GOST package, which is a bundle of BibTEX
+%% styles to format bibliographic references according to the State
+%% Standards on information, librarianship and publishing (GOST)
+%% issued by The Russian Federation and Interstate Committee of former
+%% USSR States.
+%% 
+%% Current version is 1.2l, 2021.02.05.
+%% 
+%% Released under the LaTeX Project Public License v1.3c or later
+%% See http://www.latex-project.org/lppl.txt
+%% 
+%% Web-site: https://github.com/kia999/GOST
+%% -------------------------------------------------------------------
 %% This bibstyle attempts to format bibliography according to
 %% GOST 7.1-2003 for bibliographic records.
 
@@ -437,9 +423,9 @@ FUNCTION {bbl.edby}
 { curlanguage "english" =
    {"ed.\ by"}
    { curlanguage "ukrainian" =
-      {"^^d0^^bf^^d1^^96^^d0^^b4 ^^d1^^80^^d0^^b5^^d0^^b4."}
+      {"під ред."}
       { curlanguage "russian" =
-         {"^^d0^^bf^^d0^^be^^d0^^b4 ^^d1^^80^^d0^^b5^^d0^^b4."}
+         {"под ред."}
          { curlanguage "german" =
             { "ed." }
             {"language is not defined: " curlanguage " in bbl.edby" * * warning$ "Ed.\ by"}
@@ -454,9 +440,9 @@ FUNCTION {bbl.compiler}
    { curlanguage "german" =
       { "Hrsg." }
       { curlanguage "ukrainian" =
-         {"{^^d0^^a3^^d0^^ba^^d0^^bb.}"}
+         {"{Укл.}"}
          { curlanguage "russian" =
-            {"{^^d0^^a1^^d0^^be^^d1^^81^^d1^^82.}"}
+            {"{Сост.}"}
             {"language is not defined: " curlanguage  " in bbl.compiler" * * warning$ "Compiler"}
          if$}
       if$}
@@ -467,9 +453,9 @@ FUNCTION {bbl.edition}
 { curlanguage "english" =
    {"ed."}
    { curlanguage "ukrainian" =
-      {"{^^d0^^b2^^d0^^b8^^d0^^b4.}"}
+      {"{вид.}"}
       { curlanguage "russian" =
-         {"{^^d0^^b8^^d0^^b7^^d0^^b4.}"}
+         {"{изд.}"}
          { curlanguage "german" =
             {" {aus.}" } %%%% { "Aufl." } ??
             { curlanguage "italian" =
@@ -488,7 +474,7 @@ FUNCTION {bbl.vvolume}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"Volume"}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      { "^^d0^^a2^^d0^^be^^d0^^bc" }
+      { "Том" }
       { curlanguage "german" =
          {"{Band}"} %%%% { "Volumen" }
          {"language is not defined: " curlanguage  " in bbl.vvolume" * * warning$ "Volume"}
@@ -500,7 +486,7 @@ FUNCTION {bbl.vvol}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"Vol."}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"^^d0^^a2."}
+      {"Т."}
       { curlanguage "german" =
          {"{Bd.}"} %%%% { "Vol." }
          {"language is not defined: " curlanguage  " in bbl.vvol" * * warning$ "Vol."}
@@ -512,9 +498,9 @@ FUNCTION {bbl.iissue}
 { curlanguage "english" =
    {"Issue"}
    { curlanguage "ukrainian" =
-      {"^^d0^^92^^d0^^b8^^d0^^bf^^d1^^83^^d1^^81^^d0^^ba"}
+      {"Випуск"}
       { curlanguage "russian" =
-         {"^^d0^^92^^d1^^8b^^d0^^bf^^d1^^83^^d1^^81^^d0^^ba"}
+         {"Выпуск"}
          { curlanguage "german" =
             {"{Heft}"} %%%% { "Ausgabe" }
             {"language is not defined: " curlanguage " in bbl.iissue" * * warning$ "Issue"}
@@ -527,9 +513,9 @@ FUNCTION {bbl.iiss}
 { curlanguage "english" =
    {"Iss."}
    { curlanguage "ukrainian" =
-      {"^^d0^^92^^d0^^b8^^d0^^bf."}
+      {"Вип."}
       { curlanguage "russian" =
-         {"^^d0^^92^^d1^^8b^^d0^^bf."}
+         {"Вып."}
          { curlanguage "german" =
             {"{H.}"}
             {"language is not defined: " curlanguage " in bbl.iiss" * * warning$ "Iss."}
@@ -544,9 +530,9 @@ FUNCTION {bbl.of}
    { curlanguage "german" =
       { "von" }
       { curlanguage "ukrainian" =
-         { "{^^d1^^96^^d0^^b7}" }
+         { "{із}" }
          { curlanguage "russian" =
-            { "{^^d0^^b8^^d0^^b7}" }
+            { "{из}" }
             {"language is not defined: " curlanguage " in bbl.of" * * warning$ "of"}
          if$}
       if$}
@@ -559,9 +545,9 @@ FUNCTION {bbl.etal}
    { curlanguage "german" =
       { "u.~a." }
       { curlanguage "ukrainian" =
-         {"{^^d1^^82^^d0^^b0~^^d1^^96^^d0^^bd.}"}
+         {"{та~ін.}"}
          { curlanguage "russian" =
-            {"^^d0^^b8~^^d0^^b4^^d1^^80."}
+            {"и~др."}
             {"language is not defined: " curlanguage  " in bbl.etal" * * warning$ "et~al."}
          if$}
       if$}
@@ -574,9 +560,9 @@ FUNCTION {bbl.and}
    { curlanguage "german" =
       { "und" }
       { curlanguage "ukrainian" =
-         {"^^d1^^96"}
+         {"і"}
          { curlanguage "russian" =
-            {"^^d0^^b8"}
+            {"и"}
             { curlanguage "french" =
                 {"et"}
                 {"language is not defined: " curlanguage  " in bbl.and" * * warning$ "and"}
@@ -590,7 +576,7 @@ FUNCTION {bbl.nnumber}
 { curlanguage "english" =
    {"Number"}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      { "{^^d0^^9d^^d0^^be^^d0^^bc^^d0^^b5^^d1^^80}" }
+      { "{Номер}" }
       { curlanguage "german" =
          {"{Heft}"} %%% { "Anzahl" }
          {"language is not defined: " curlanguage  " in bbl.nnumber" * * warning$ "Number"}
@@ -602,7 +588,7 @@ FUNCTION {bbl.number}
 { curlanguage "english" =
    {"number"}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"{^^d0^^bd^^d0^^be^^d0^^bc^^d0^^b5^^d1^^80}"}
+      {"{номер}"}
       { curlanguage "german" =
          {"{Heft}"} %%% { "anzahl" }???
          {"language is not defined: " curlanguage  " in bbl.number" * * warning$ "number"}
@@ -616,7 +602,7 @@ FUNCTION {bbl.nr}
    { curlanguage "italian" =
       { "no." }
       { curlanguage "ukrainian" = curlanguage "russian" = or
-         { "{^^e2^^84^^96}" }
+         { "{№}" }
          { curlanguage "german" =
             {"{nu.}"} %%% { "an." }
             { curlanguage "french" =
@@ -632,7 +618,7 @@ FUNCTION {bbl.nnr}
 { curlanguage "english" =
    {"No."}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      { "{^^e2^^84^^96}" }
+      { "{№}" }
       { curlanguage "german" =
          {"{H.}"} %%% { "an." }
          {"language is not defined: " curlanguage  " in bbl.nnr" * * warning$ "No."}
@@ -644,7 +630,7 @@ FUNCTION {bbl.in}
 { curlanguage "english" = curlanguage "german" = or
    {"in"}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      { "{^^d0^^b2}" }
+      { "{в}" }
       {"language is not defined: " curlanguage  " in bbl.in" * * warning$ "in"}
    if$}
 if$}
@@ -653,7 +639,7 @@ FUNCTION {bbl.iin}
 { curlanguage "english" = curlanguage "german" = or
    {"In"}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      { "{^^d0^^92}" }
+      { "{В}" }
       {"language is not defined: " curlanguage  " in bbl.iin" * * warning$ "In"}
    if$}
 if$}
@@ -662,7 +648,7 @@ FUNCTION {bbl.pages}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"p."} %%% {"pp."}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"{^^d1^^81.}"}
+      {"{с.}"}
       { curlanguage "german" =
          {"S."} %%%% { "s." }
          {"language is not defined: " curlanguage  " in bbl.pages" * * warning$ "p."}
@@ -674,7 +660,7 @@ FUNCTION {bbl.page}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"p."}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"{^^d1^^81.}"}
+      {"{с.}"}
       { curlanguage "german" =
          {"S."} %%%% { "s." }
          {"language is not defined: " curlanguage  " in bbl.page" * * warning$ "p."}
@@ -686,7 +672,7 @@ FUNCTION {bbl.ppages}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"P."} %%%% { "Pp." }
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"{^^d0^^a1.}"}
+      {"{С.}"}
       { curlanguage "german" =
          {"S."}
          {"language is not defined: " curlanguage " in bbl.ppages" * * warning$ "P."}
@@ -698,7 +684,7 @@ FUNCTION {bbl.ppage}
 { curlanguage "english" = curlanguage "french" = or curlanguage "italian" = or
    {"P."}
    { curlanguage "ukrainian" = curlanguage "russian" = or
-      {"{^^d0^^a1.}"}
+      {"{С.}"}
       { curlanguage "german" =
          {"S."}
          {"language is not defined: " curlanguage  " in bbl.ppage" * * warning$ "P."}
@@ -710,9 +696,9 @@ FUNCTION {bbl.url}
 { curlanguage "english" =
    {"Access mode"}
    { curlanguage "ukrainian" =
-      { "{^^d0^^a0^^d0^^b5^^d0^^b6^^d0^^b8^^d0^^bc ^^d0^^b4^^d0^^be^^d1^^81^^d1^^82^^d1^^83^^d0^^bf^^d1^^83}" }
+      { "{Режим доступу}" }
       { curlanguage "russian" =
-         { "{^^d0^^a0^^d0^^b5^^d0^^b6^^d0^^b8^^d0^^bc ^^d0^^b4^^d0^^be^^d1^^81^^d1^^82^^d1^^83^^d0^^bf^^d0^^b0}" }
+         { "{Режим доступа}" }
          { curlanguage "german" =
             { "{online; abgerufen}" }
             { curlanguage "french" =
@@ -727,9 +713,9 @@ FUNCTION {bbl.urldate}
 { curlanguage "english" =
    {"online; accessed"}
    { curlanguage "ukrainian" =
-      { "{^^d0^^b4^^d0^^b0^^d1^^82^^d0^^b0 ^^d0^^b7^^d0^^b2^^d0^^b5^^d1^^80^^d0^^bd^^d0^^b5^^d0^^bd^^d0^^bd^^d1^^8f}" }
+      { "{дата звернення}" }
       { curlanguage "russian" =
-         { "{^^d0^^b4^^d0^^b0^^d1^^82^^d0^^b0 ^^d0^^be^^d0^^b1^^d1^^80^^d0^^b0^^d1^^89^^d0^^b5^^d0^^bd^^d0^^b8^^d1^^8f}" }
+         { "{дата обращения}" }
          { curlanguage "german" =
             { "{online; abgerufen}" }
             { curlanguage "french" =
@@ -747,7 +733,7 @@ FUNCTION {bbl.techreport}
    { curlanguage "german" =
       { "Bericht" }
       { curlanguage "russian" =
-         { "{^^d0^^9e^^d1^^82^^d1^^87^^d0^^b5^^d1^^82}" }
+         { "{Отчет}" }
          { "language is not defined: " curlanguage " in bbl.techrep" * * warning$ "Rep." }
       if$}
    if$}
@@ -759,7 +745,7 @@ FUNCTION {bbl.mathesis}
    { curlanguage "german" =
       { "diss.~mag." }
       { curlanguage "russian" =
-         { "{^^d0^^ba^^d0^^b2^^d0^^b0^^d0^^bb^^d0^^b8^^d1^^84^^d0^^b8^^d0^^ba^^d0^^b0^^d1^^86^^d0^^b8^^d0^^be^^d0^^bd^^d0^^bd^^d0^^b0^^d1^^8f ^^d1^^80^^d0^^b0^^d0^^b1^^d0^^be^^d1^^82^^d0^^b0 ^^d0^^bc^^d0^^b0^^d0^^b3^^d0^^b8^^d1^^81^^d1^^82^^d1^^80^^d0^^b0}" }
+         { "{квалификационная работа магистра}" }
          { "language is not defined: " curlanguage " in bbl.mthesis" * * warning$ "Master's thesis" }
       if$}
    if$}
@@ -771,7 +757,7 @@ FUNCTION {bbl.phdthesis}
    { curlanguage "german" =
       { "diss.~Ph.\,D." }
       { curlanguage "russian" =
-         { "{^^d0^^b4^^d0^^b8^^d1^^81.\ \ldots\ ^^d0^^ba^^d0^^b0^^d0^^bd^^d0^^b4.\ ^^d0^^bd^^d0^^b0^^d1^^83^^d0^^ba}" }
+         { "{дис.\ \ldots\ канд.\ наук}" }
          { curlanguage "french" =
            { "th\`{e}se de doctorat" }
            { "language is not defined: " curlanguage " in bbl.phdthesis" * * warning$ "Ph.\,D. thesis" }
@@ -786,7 +772,7 @@ FUNCTION {bbl.docthesis}
    { curlanguage "german" =
       { "diss.~dr." }
       { curlanguage "russian" =
-         { "{^^d0^^b4^^d0^^b8^^d1^^81.\ \ldots\ ^^d0^^b4-^^d1^^80^^d0^^b0 ^^d0^^bd^^d0^^b0^^d1^^83^^d0^^ba}" }
+         { "{дис.\ \ldots\ д-ра наук}" }
          { "language is not defined: " curlanguage " in bbl.docthesis" * * warning$ "Dr.\,Sci. dissertation" }
       if$}
    if$}
@@ -796,7 +782,7 @@ FUNCTION {bbl.nnoaddress}
 { curlanguage "english" =
    { "S.\ l." }
    { curlanguage "russian" =
-      { "{^^d0^^91.\ ^^d0^^bc.}" }
+      { "{Б.\ м.}" }
       { "language is not defined: " curlanguage " in bbl.nnoaddress" * * warning$ "S.\ l." }
    if$}
 if$}
@@ -805,7 +791,7 @@ FUNCTION {bbl.nopublisher}
 { curlanguage "english" =
    { "s.\ n." }
    { curlanguage "russian" =
-      { "{^^d0^^b1.\ ^^d0^^b8.}" }
+      { "{б.\ и.}" }
       { "language is not defined: " curlanguage " in bbl.nnopublisher" * * warning$ "s.\ n." }
    if$}
 if$}
@@ -814,7 +800,7 @@ FUNCTION {bbl.nnopublisher}
 { curlanguage "english" =
    { "S.\ n." }
    { curlanguage "russian" =
-      { "{^^d0^^91.\ ^^d0^^b8.}" }
+      { "{Б.\ и.}" }
       { "language is not defined: " curlanguage " in bbl.nnopublisher" * * warning$ "S.\ n." }
    if$}
 if$}
@@ -823,7 +809,7 @@ FUNCTION {bbl.media.text}
 { curlanguage "english" =
    { "Text" }
    { curlanguage "russian" = curlanguage "ukrainian" = or
-      { "{^^d0^^a2^^d0^^b5^^d0^^ba^^d1^^81^^d1^^82}" }
+      { "{Текст}" }
       { "language is not defined: " curlanguage " in bbl.media" * * warning$ "Text" }
    if$}
 if$}
@@ -832,9 +818,9 @@ FUNCTION {bbl.media.eresource}
 { curlanguage "english" =
    { "Electronic resource" }
    { curlanguage "russian" =
-      { "{^^d0^^ad^^d0^^bb^^d0^^b5^^d0^^ba^^d1^^82^^d1^^80^^d0^^be^^d0^^bd^^d0^^bd^^d1^^8b^^d0^^b9 ^^d1^^80^^d0^^b5^^d1^^81^^d1^^83^^d1^^80^^d1^^81}" }
+      { "{Электронный ресурс}" }
       { curlanguage "ukrainian" =
-        { "{^^d0^^95^^d0^^bb^^d0^^b5^^d0^^ba^^d1^^82^^d1^^80^^d0^^be^^d0^^bd^^d0^^bd^^d0^^b8^^d0^^b9 ^^d1^^80^^d0^^b5^^d1^^81^^d1^^83^^d1^^80^^d1^^81}" }
+        { "{Електронний ресурс}" }
         { "language is not defined: " curlanguage " in bbl.media" * * warning$ "Electronic resource" }
       if$}
    if$}
@@ -844,9 +830,9 @@ FUNCTION {bbl.media.online}
 { curlanguage "english" =
    { "Electronic resource online" }
    { curlanguage "russian" =
-      { "{^^d0^^ad^^d0^^bb^^d0^^b5^^d0^^ba^^d1^^82^^d1^^80^^d0^^be^^d0^^bd^^d0^^bd^^d1^^8b^^d0^^b9 ^^d1^^80^^d0^^b5^^d1^^81^^d1^^83^^d1^^80^^d1^^81 ^^d0^^be^^d0^^bd^^d0^^bb^^d0^^b0^^d0^^b9^^d0^^bd}" }
+      { "{Электронный ресурс онлайн}" }
       { curlanguage "ukrainian" =
-        { "{^^d0^^95^^d0^^bb^^d0^^b5^^d0^^ba^^d1^^82^^d1^^80^^d0^^be^^d0^^bd^^d0^^bd^^d0^^b8^^d0^^b9 ^^d1^^80^^d0^^b5^^d1^^81^^d1^^83^^d1^^80^^d1^^81 ^^d0^^be^^d0^^bd^^d0^^bb^^d0^^b0^^d0^^b9^^d0^^bd}" }
+        { "{Електронний ресурс онлайн}" }
         { "language is not defined: " curlanguage " in bbl.media" * * warning$ "Electronic resource" }
       if$}
    if$}
@@ -856,9 +842,9 @@ FUNCTION {bbl.chief}
 { curlanguage "english" =
    { "chief" }
    { curlanguage "russian" =
-      { "{^^d1^^80^^d1^^83^^d0^^ba.}" }
+      { "{рук.}" }
       { curlanguage "ukrainian" =
-        { "{^^d1^^80^^d1^^83^^d0^^ba.}" }
+        { "{рук.}" }
         { "language is not defined: " curlanguage " in bbl.chief" * * warning$ "chief" }
       if$}
    if$}
@@ -868,9 +854,9 @@ FUNCTION {bbl.executor}
 { curlanguage "english" =
    { "executor" }
    { curlanguage "russian" =
-      { "{^^d0^^b8^^d1^^81^^d0^^bf^^d0^^be^^d0^^bb^^d0^^bd.}" }
+      { "{исполн.}" }
       { curlanguage "ukrainian" =
-        { "{^^d0^^b2^^d0^^b8^^d0^^ba^^d0^^be^^d0^^bd^^d0^^b0^^d0^^b2^^d0^^b5^^d1^^86^^d1^^8c}" }
+        { "{виконавець}" }
         { "language is not defined: " curlanguage " in bbl.executor" * * warning$ "executor" }
       if$}
    if$}
@@ -892,7 +878,7 @@ FUNCTION {bbl.req}
     { curlanguage "german" =
       { "ang." }
       { curlanguage "russian" =
-        { "{^^d0^^b7^^d0^^b0^^d1^^8f^^d0^^b2^^d0^^bb.}" }
+        { "{заявл.}" }
         { "language is not defined: " curlanguage " in bbl.req" * * warning$ "req" }
       if$
       }
@@ -908,7 +894,7 @@ FUNCTION {bbl.publ}
     { curlanguage "german" =
       { "ausg." }
       { curlanguage "russian" =
-        { "{^^d0^^be^^d0^^bf^^d1^^83^^d0^^b1^^d0^^bb.}" }
+        { "{опубл.}" }
         { "language is not defined: " curlanguage " in bbl.publication" * * warning$ "publication" }
       if$
       }
@@ -924,7 +910,7 @@ FUNCTION {bbl.priority}
     { curlanguage "german" =
       { "Prioritat" }
       { curlanguage "russian" =
-        { "{^^d0^^bf^^d1^^80^^d0^^b8^^d0^^be^^d1^^80^^d0^^b8^^d1^^82^^d0^^b5^^d1^^82}" }
+        { "{приоритет}" }
         { "language is not defined: " curlanguage " in bbl.priority" * * warning$ "priority" }
       if$
       }
@@ -937,9 +923,9 @@ FUNCTION {bbl.jan}
 { curlanguage "english" =
    {"Jan."}
    { curlanguage "ukrainian" =
-      {"^^d0^^a1^^d1^^96^^d1^^87."} % ^^d0^^a1^^d1^^96^^d1^^87^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Січ."} % Січень
       { curlanguage "russian" =
-         { "^^d0^^af^^d0^^bd^^d0^^b2." }
+         { "Янв." }
          { curlanguage "german" =
             { "Jan." } % Januar
             { "language is not defined: bbl.jan for " curlanguage * warning$ "Jan." }
@@ -952,9 +938,9 @@ FUNCTION {bbl.feb}
 { curlanguage "english" =
    {"Feb."}
    { curlanguage "ukrainian" =
-      {"^^d0^^9b^^d1^^8e^^d1^^82."} % ^^d0^^9b^^d1^^8e^^d1^^82^^d0^^b8^^d0^^b9
+      {"Лют."} % Лютий
       { curlanguage "russian" =
-         { "^^d0^^a4^^d0^^b5^^d0^^b2." }
+         { "Фев." }
          { curlanguage "german" =
             {"Feb."} % Februar
             {"language is not defined: bbl.feb for " curlanguage * warning$ "Feb."}
@@ -967,11 +953,11 @@ FUNCTION {bbl.mar}
 { curlanguage "english" =
    {"Mar."}
    { curlanguage "ukrainian" =
-      {"^^d0^^91^^d0^^b5^^d1^^80."} % ^^d0^^91^^d0^^b5^^d1^^80^^d0^^b5^^d0^^b7^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Бер."} % Березень
       { curlanguage "russian" =
-            { "^^d0^^9c^^d0^^b0^^d1^^80^^d1^^82" }
+            { "Март" }
          { curlanguage "german" =
-            {"M^^c3^^a4rz"} % M^^c3^^a4rz
+            {"März"} % März
             {"language is not defined: bbl.mar for " curlanguage * warning$ "Mar."}
          if$}
       if$}
@@ -982,9 +968,9 @@ FUNCTION {bbl.apr}
 { curlanguage "english" =
    {"Apr."}
    { curlanguage "ukrainian" =
-      {"^^d0^^9a^^d0^^b2^^d1^^96^^d1^^82."} % ^^d0^^ba^^d0^^b2^^d1^^96^^d1^^82^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Квіт."} % квітень
       { curlanguage "russian" =
-            { "^^d0^^90^^d0^^bf^^d1^^80." }
+            { "Апр." }
          { curlanguage "german" =
             {"Apr."} % April
             { "language is not defined: bbl.apr for " curlanguage * warning$ "Apr." }
@@ -997,9 +983,9 @@ FUNCTION {bbl.may}
 { curlanguage "english" =
    {"May"}
    { curlanguage "ukrainian" =
-      {"^^d0^^a2^^d1^^80^^d0^^b0^^d0^^b2."} % ^^d1^^82^^d1^^80^^d0^^b0^^d0^^b2^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Трав."} % травень
       { curlanguage "russian" =
-            { "^^d0^^9c^^d0^^b0^^d0^^b9" }
+            { "Май" }
          { curlanguage "german" =
             {"Mai"}
             { "language is not defined: bbl.may for " curlanguage * warning$ "May" }
@@ -1012,9 +998,9 @@ FUNCTION {bbl.jun}
 { curlanguage "english" =
    {"June"}
    { curlanguage "ukrainian" =
-      {"^^d0^^a7^^d0^^b5^^d1^^80."} % ^^d1^^87^^d0^^b5^^d1^^80^^d0^^b2^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Чер."} % червень
       { curlanguage "russian" =
-            { "^^d0^^98^^d1^^8e^^d0^^bd^^d1^^8c" }
+            { "Июнь" }
          { curlanguage "german" =
             {"Juni"}
             { "language is not defined: bbl.jun for " curlanguage * warning$ "June" }
@@ -1027,9 +1013,9 @@ FUNCTION {bbl.jul}
 { curlanguage "english" =
    {"July"}
    { curlanguage "ukrainian" =
-      {"^^d0^^9b^^d0^^b8^^d0^^bf^^d0^^b5^^d0^^bd^^d1^^8c"} %^^d0^^9b^^d0^^b8^^d0^^bf^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Липень"} %Липень
       { curlanguage "russian" =
-            { "^^d0^^98^^d1^^8e^^d0^^bb^^d1^^8c" }
+            { "Июль" }
          { curlanguage "german" =
             {"Juli"}
             { "language is not defined: bbl.jul for " curlanguage * warning$ "July" }
@@ -1042,9 +1028,9 @@ FUNCTION {bbl.aug}
 { curlanguage "english" =
    {"Aug."}
    { curlanguage "ukrainian" =
-      {"^^d0^^a1^^d0^^b5^^d1^^80^^d0^^bf^^d0^^b5^^d0^^bd^^d1^^8c"} % ^^d0^^a1^^d0^^b5^^d1^^80^^d0^^bf^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Серпень"} % Серпень
       { curlanguage "russian" =
-            { "^^d0^^90^^d0^^b2^^d0^^b3." }
+            { "Авг." }
          { curlanguage "german" =
             {"Aug."} % August
             { "language is not defined: bbl.aug for " curlanguage * warning$ "Aug." }
@@ -1057,9 +1043,9 @@ FUNCTION {bbl.sep}
 { curlanguage "english" =
    {"Sep."}
    { curlanguage "ukrainian" =
-      {"^^d0^^92^^d0^^b5^^d1^^80."} % ^^d0^^b2^^d0^^b5^^d1^^80^^d0^^b5^^d1^^81^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Вер."} % вересень
       { curlanguage "russian" =
-            { "^^d0^^a1^^d0^^b5^^d0^^bd^^d1^^82." }
+            { "Сент." }
          { curlanguage "german" =
             {"Sep."} % September
             { "language is not defined: bbl.sep for " curlanguage * warning$ "Sep." }
@@ -1072,9 +1058,9 @@ FUNCTION {bbl.oct}
 { curlanguage "english" =
    {"Oct."}
    { curlanguage "ukrainian" =
-      {"^^d0^^96^^d0^^be^^d0^^b2."} % ^^d0^^b6^^d0^^be^^d0^^b2^^d1^^82^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Жов."} % жовтень
       { curlanguage "russian" =
-            { "^^d0^^9e^^d0^^ba^^d1^^82." }
+            { "Окт." }
          { curlanguage "german" =
             {"Okt."} % Oktober
             { "language is not defined: bbl.oct for " curlanguage * warning$ "Oct." }
@@ -1087,9 +1073,9 @@ FUNCTION {bbl.nov}
 { curlanguage "english" =
    {"Nov."}
    { curlanguage "ukrainian" =
-      {"^^d0^^9b^^d0^^b8^^d1^^81."} % ^^d0^^bb^^d0^^b8^^d1^^81^^d1^^82^^d0^^be^^d0^^bf^^d0^^b0^^d0^^b4
+      {"Лис."} % листопад
       { curlanguage "russian" =
-            { "^^d0^^9d^^d0^^be^^d1^^8f^^d0^^b1." }
+            { "Нояб." }
          { curlanguage "german" =
             {"Nov."} % November
             { "language is not defined: bbl.nov for " curlanguage * warning$ "Nov." }
@@ -1102,9 +1088,9 @@ FUNCTION {bbl.dec}
 { curlanguage "english" =
    {"Dec."}
    { curlanguage "ukrainian" =
-      {"^^d0^^93^^d1^^80^^d1^^83^^d0^^b4."} % ^^d0^^b3^^d1^^80^^d1^^83^^d0^^b4^^d0^^b5^^d0^^bd^^d1^^8c
+      {"Груд."} % грудень
       { curlanguage "russian" =
-            { "^^d0^^94^^d0^^b5^^d0^^ba." }
+            { "Дек." }
          { curlanguage "german" =
             {"Dez."} % Dezember
             { "language is not defined: bbl.dec for " curlanguage * warning$ "Dec." }
@@ -1161,9 +1147,9 @@ FUNCTION {bbl.googlebooks}
 { curlanguage "english" =
    { "Google Books" }
    { curlanguage "ukrainian" =
-      {"Google ^^d0^^9a^^d0^^bd^^d0^^b8^^d0^^b3^^d0^^b8"}
+      {"Google Книги"}
       { curlanguage "russian" =
-         { "Google ^^d0^^9a^^d0^^bd^^d0^^b8^^d0^^b3^^d0^^b8" }
+         { "Google Книги" }
          { curlanguage "german" =
             { "Google Books" }
             { "language is not defined: bbl.googlebooks for " curlanguage * warning$ "Google Books" }
@@ -1298,7 +1284,7 @@ FUNCTION {format.month}
     { month "Sep." =
         { bbl.sep }
     { month "Oct." =
-        { "^^d0^^9e^^d0^^ba^^d1^^82." }
+        { "Окт." }
     { month "Nov." =
         { bbl.nov }
     { month "Dec." =
@@ -2257,7 +2243,7 @@ FUNCTION {report}
   format.date "year/date" output.check
   new.block                % v.2
   format.pages.page output % v.2
-  new.sentence % ^^d0^^b8^^d0^^bb^^d0^^b8 new.block ?
+  new.sentence % или new.block ?
   output.eprint.url
   new.block
   note output
@@ -2381,7 +2367,7 @@ FUNCTION {techreport}
   format.date "year/date" output.check
   new.block                % v.2
   format.pages.page output % v.2
-  new.sentence % ^^d0^^b8^^d0^^bb^^d0^^b8 new.block ?
+  new.sentence % или new.block ?
   output.eprint.url
   new.block
   note output
@@ -2562,7 +2548,7 @@ MACRO {sjpp} {"Sov.\ J.\ Plasma Phys."}
 MACRO {spd}  {"Sov.\ Phys.--Doklady"}
 MACRO {sptp} {"Sov.\ Phys.--Tech. Phys."}
 MACRO {spu}  {"Sov.\ Phys.--Uspekhi"}
-MACRO {ufn}  {"^^d0^^a3^^d0^^a4^^d0^^9d"}
+MACRO {ufn}  {"УФН"}
 MACRO {pu}  {"Phys.--Uspekhi"}
 MACRO {sjot} {"Sov.\ J.\ Opt.\ Technol."}
 MACRO {sjqe} {"Sov.\ J.\ Quantum Electron."}
@@ -2634,5 +2620,32 @@ FUNCTION {end.bib}
 
 EXECUTE {end.bib}
 
+%% -------------------------------------------------------------------
+%% Copyright 2012-2021 Igor A. Kotelnikov.
+%% Copyright 2017      Leonid Sinev.
+%% Version 1.2l
+%% 
+%% Copyright 1996-2005 Maksym Polyakov.
+%% Version 2005.08.12
+%% 
+%% Released under the LaTeX Project Public License v1.3c or later
+%% See http://www.latex-project.org/lppl.txt
+%% 
+%% This work is "maintained" (as per LPPL maintenance status) by
+%% Igor A. Kotelnikov.
+%% 
+%% Current version is 1.2l, 2021.02.05.
+%% 
+%% Please submit bug reports and feature requests to
+%% https://github.com/kia999/GOST/issues
+%% -------------------------------------------------------------------
+%% This work consists of the file  gost.dtx
+%% and the derived files           gost.ins,
+%%                                 gost.pdf,
+%%                                 gost*.bst  (8 files),
+%%                                 ugost*.bst (8 files),
+%%                                 README.md.
+%% It also contains a lot of examples (*.tex, *.pdf, *.bib files).
+%% -------------------------------------------------------------------
 %%
-%% End of file `thesis-gost.bst'.
+%% End of file `ugost2003.bst'.
