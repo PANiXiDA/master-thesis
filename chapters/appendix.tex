@@ -2,12 +2,35 @@
 
 \appendix
 
-\section{Репозиторий архитектурного шаблона}
+\section{Репозитории и параметры проверки}\label{app:sources}
 
-Исходные материалы архитектурного шаблона backend-сервиса размещены в репозитории GitHub:
+Программная среда исследования~--- платформа {.NET}~10. Ссылки на репозитории фиксируют версии компонентов, использованные в исследовании.
 
-\url{https://github.com/panixida-templates/dotnet-backend-template/tree/architecture-redesign}
+Шаблон с консольным проектом генератора
 
-Дополнительно при анализе подходов к автоматизации разработки использовался старый вариант серверного кодогенератора:
+\url{https://github.com/panixida-templates/dotnet-backend-template/tree/bae8bfe8b22f99f9d0bd5943fd7277e85cc4f707}
 
-\url{https://github.com/panixida-templates/dotnet-backend-template/tree/main/CodeGeneration/ServerCodeGenerator}
+Библиотека кодогенерации со встроенными шаблонами Scriban
+
+\url{https://github.com/panixida-dotnet-core/backend-code-generator/tree/48a038dde44955b263dd1a6638fb4853cde2aeb2}
+
+Доменные модели и сценарии работы сервисов \texttt{FileManager} и \texttt{Identity}
+
+\url{https://github.com/tactical-heroes/api/tree/e6811eb1d3dc34c0972430bf8213f1fee2b51cf8/src/Modules}
+
+Библиотеки архитектурных тестов
+
+\url{https://github.com/panixida-dotnet-core/architecture-tests/tree/5797a0b57f0814bebf029f426c90d47e9bb28c80}
+
+Анализаторы исходного кода
+
+\url{https://github.com/panixida-dotnet-core/analyzers/tree/683fd58db7a885ac6cb2fc20f52fa58a3a83ca3c}
+
+В исследовании из подраздела~\ref{subsec:verification} каждому агрегату соответствует один ресурс.
+Агрегату \texttt{Folder} соответствует маршрут \texttt{folders}, агрегату \texttt{Role}~--- маршрут \texttt{roles}.
+Состав элемента списка в обоих случаях определяется полями \texttt{Id} и \texttt{Name}.
+Подробное представление дополнительно включает поле \texttt{ParentId} для папки и \texttt{DefaultFlag} для роли.
+
+Спецификации списка и подробного представления имеют одинаковую структуру для обоих способов вызова генератора.
+Условиями сопоставимости результатов служат неизменность доменных моделей, версий шаблонов и состава полей.
+Проверка ограничена прикладными моделями чтения и типами ответов API\@.
