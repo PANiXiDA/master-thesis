@@ -4,7 +4,7 @@
 
 \section{Репозитории и параметры проверки}\label{app:sources}
 
-Проверка выполнена в среде {.NET}~10. Ниже приведены ссылки на использованные версии исходного кода.
+Программная среда исследования~--- платформа {.NET}~10. Ссылки на репозитории фиксируют версии компонентов, использованные в исследовании.
 
 Шаблон с консольным проектом генератора
 
@@ -26,13 +26,11 @@
 
 \url{https://github.com/panixida-dotnet-core/analyzers/tree/683fd58db7a885ac6cb2fc20f52fa58a3a83ca3c}
 
-Для воспроизведения проверки из подраздела~\ref{subsec:verification} нужны копии доменных проектов из каталога \path{src/Modules} и отдельные каталоги для результатов генерации.
-Для агрегатов \texttt{Folder} и \texttt{Role} используются маршруты \texttt{folders} и \texttt{roles} соответственно.
-В обоих заданиях перечень \texttt{listFields} включает \texttt{Id} и \texttt{Name}.
-В перечень \texttt{detailsFields} дополнительно входят \texttt{ParentId} для папки и \texttt{DefaultFlag} для роли.
+В исследовании из подраздела~\ref{subsec:verification} каждому агрегату соответствует один ресурс.
+Агрегату \texttt{Folder} соответствует маршрут \texttt{folders}, агрегату \texttt{Role}~--- маршрут \texttt{roles}.
+Состав элемента списка в обоих случаях определяется полями \texttt{Id} и \texttt{Name}.
+Подробное представление дополнительно включает поле \texttt{ParentId} для папки и \texttt{DefaultFlag} для роли.
 
-\begingroup
-\raggedright{}
-В параметре \texttt{generatedFiles} указываются модели чтения \texttt{DetailsReadModel} и \texttt{ListItemReadModel}, а также типы ответов \texttt{DetailsResponse} и \texttt{ListItemResponse}.
-Для проверки защиты от перезаписи параметры \texttt{overwriteExisting} и \texttt{deleteGenerated} оставляют равными \texttt{false}.\par
-\endgroup
+Спецификации списка и подробного представления имеют одинаковую структуру для обоих способов вызова генератора.
+Условиями сопоставимости результатов служат неизменность доменных моделей, версий шаблонов и состава полей.
+Проверка ограничена прикладными моделями чтения и типами ответов API\@.
