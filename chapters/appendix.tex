@@ -2,12 +2,37 @@
 
 \appendix
 
-\section{Репозиторий архитектурного шаблона}
+\section{Репозитории и параметры проверки}\label{app:sources}
 
-Исходные материалы архитектурного шаблона backend-сервиса размещены в репозитории GitHub:
+Проверка выполнена в среде {.NET}~10. Ниже приведены ссылки на использованные версии исходного кода.
 
-\url{https://github.com/panixida-templates/dotnet-backend-template/tree/architecture-redesign}
+Шаблон с консольным проектом генератора
 
-Дополнительно при анализе подходов к автоматизации разработки использовался старый вариант серверного кодогенератора:
+\url{https://github.com/panixida-templates/dotnet-backend-template/tree/bae8bfe8b22f99f9d0bd5943fd7277e85cc4f707}
 
-\url{https://github.com/panixida-templates/dotnet-backend-template/tree/main/CodeGeneration/ServerCodeGenerator}
+Библиотека кодогенерации со встроенными шаблонами Scriban
+
+\url{https://github.com/panixida-dotnet-core/backend-code-generator/tree/48a038dde44955b263dd1a6638fb4853cde2aeb2}
+
+Доменные модели и сценарии работы сервисов \texttt{FileManager} и \texttt{Identity}
+
+\url{https://github.com/tactical-heroes/api/tree/e6811eb1d3dc34c0972430bf8213f1fee2b51cf8/src/Modules}
+
+Библиотеки архитектурных тестов
+
+\url{https://github.com/panixida-dotnet-core/architecture-tests/tree/5797a0b57f0814bebf029f426c90d47e9bb28c80}
+
+Анализаторы исходного кода
+
+\url{https://github.com/panixida-dotnet-core/analyzers/tree/683fd58db7a885ac6cb2fc20f52fa58a3a83ca3c}
+
+Для воспроизведения проверки из подраздела~\ref{subsec:verification} нужны копии доменных проектов из каталога \path{src/Modules} и отдельные каталоги для результатов генерации.
+Для агрегатов \texttt{Folder} и \texttt{Role} используются маршруты \texttt{folders} и \texttt{roles} соответственно.
+В обоих заданиях перечень \texttt{listFields} включает \texttt{Id} и \texttt{Name}.
+В перечень \texttt{detailsFields} дополнительно входят \texttt{ParentId} для папки и \texttt{DefaultFlag} для роли.
+
+\begingroup
+\raggedright{}
+В параметре \texttt{generatedFiles} указываются модели чтения \texttt{DetailsReadModel} и \texttt{ListItemReadModel}, а также типы ответов \texttt{DetailsResponse} и \texttt{ListItemResponse}.
+Для проверки защиты от перезаписи параметры \texttt{overwriteExisting} и \texttt{deleteGenerated} оставляют равными \texttt{false}.\par
+\endgroup
